@@ -1,0 +1,786 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بقاياك حياة – منصة تقليل الهدر الغذائي</title>
+    <meta name="description" content="مشروع ريادي اجتماعي يربط بين المتبرعين بالطعام الفائض والمستفيدين بطريقة ذكية وآمنة." />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== BASE & RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f7fa;
+            color: #2d3748;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary: #1b5e20;
+            --primary-light: #2e7d32;
+            --primary-dark: #0b3d19;
+            --secondary: #a5d6a7;
+            --accent: #4caf50;
+            --light: #ffffff;
+            --gray-100: #f7fafc;
+            --gray-200: #edf2f7;
+            --gray-500: #a0aec0;
+            --dark: #1a202c;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 6px 16px rgba(0,0,0,0.1);
+            --shadow-lg: 0 12px 30px rgba(0,0,0,0.15);
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --radius: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+            .section.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 3.4rem;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+            h2::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 4px;
+                background: var(--accent);
+                border-radius: 2px;
+            }
+
+        p {
+            font-size: 1.12rem;
+            margin-bottom: 20px;
+            color: #4a5568;
+        }
+
+        ul {
+            padding-right: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+            li::before {
+                content: "•";
+                color: var(--accent);
+                font-weight: bold;
+                position: absolute;
+                right: -20px;
+                top: 0;
+            }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ========== HEADER / HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--accent));
+            color: white;
+            text-align: center;
+            padding: 140px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3.8rem;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 36px;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 2px solid var(--light);
+            box-shadow: var(--shadow-md);
+        }
+
+            .btn:hover {
+                background: transparent;
+                color: white;
+                transform: translateY(-6px);
+                box-shadow: var(--shadow-lg);
+            }
+
+        /* ========== CARDS ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--light);
+            padding: 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+        }
+
+            .card:hover {
+                transform: translateY(-8px);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .card h3 {
+                font-size: 1.5rem;
+                color: var(--primary-dark);
+                margin-bottom: 18px;
+            }
+
+        /* ========== FORM ========== */
+        .form-section {
+            background: #f0f4f8;
+            padding: 100px 0;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: white;
+            padding: 50px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .form-header h2 {
+                font-size: 2.2rem;
+                margin-bottom: 12px;
+            }
+
+            .form-header p {
+                color: var(--gray-500);
+                font-size: 1.1rem;
+            }
+
+        .form-group {
+            margin-bottom: 26px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 10px;
+                font-weight: 600;
+                color: var(--dark);
+                font-size: 1.1rem;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #cbd5e0;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: var(--transition);
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: var(--primary);
+                box-shadow: 0 0 0 4px rgba(27, 94, 32, 0.15);
+            }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            background: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%236c757d' d='M7.247 11.14 2.451 5.656C1.885 5.09 2.348 4 3.204 4h9.592a1 1 0 01.754.376l4.854 4.854a1 1 0 01-.754.376H7.247z'/%3e%3c/svg%3e") no-repeat right 16px center;
+            background-size: 14px;
+        }
+
+        .conditional-fields {
+            display: none;
+            margin-top: 30px;
+            padding: 28px;
+            background: var(--gray-200);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+            .conditional-fields h3 {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+                color: var(--primary-dark);
+            }
+
+            .conditional-fields.active {
+                display: block;
+            }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 18px rgba(27, 94, 32, 0.3);
+        }
+
+            .submit-btn:hover {
+                background: var(--primary-dark);
+                transform: translateY(-4px);
+                box-shadow: 0 8px 25px rgba(27, 94, 32, 0.4);
+            }
+
+        /* ========== IMAGE UPLOAD STYLING ========== */
+        .image-upload {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 150px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+            background: #fafafa;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+            .image-upload:hover {
+                border-color: var(--primary);
+                background: #f0f7f0;
+            }
+
+            .image-upload input[type="file"] {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                opacity: 0;
+                cursor: pointer;
+            }
+
+            .image-upload .upload-icon {
+                font-size: 2rem;
+                color: var(--gray-500);
+                margin-bottom: 10px;
+            }
+
+            .image-upload .upload-text {
+                text-align: center;
+                color: var(--gray-500);
+                font-size: 0.9rem;
+            }
+
+        /* ========== DATE FIELD ========== */
+        .date-field {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background: #f0f7f0;
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+        }
+
+            .date-field.active {
+                display: block;
+            }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+        }
+
+            footer p {
+                color: #cbd5e0;
+                margin-bottom: 12px;
+            }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 100px 20px;
+            }
+
+                .hero h1 {
+                    font-size: 2.6rem;
+                }
+
+                .hero p {
+                    font-size: 1.3rem;
+                }
+
+            .form-card {
+                padding: 36px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn {
+                padding: 14px 36px;
+                font-size: 1.1rem;
+            }
+
+            .form-card {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="container">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgMTUwIDE1MCI+CiAgPGNpcmNsZSBjeD0iNzUiIGN5PSI3NSIgcj0iNzAiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC45Ii8+CiAgPGNpcmNsZSBjeD0iNzUiIGN5PSI3NSIgcj0iNTUiIGZpbGw9IiMxYjVlMjAiIGZpbGwtb3BhY2l0eT0iMC45NSIvPgogIDxjaXJjbGUgY3g9Ijc1IiBjeT0iNzUiIHI9IjM1IiBmaWxsPSIjYWVkNmE3IiBmaWxsLW9wYWNpdHk9IjEiLz4KICA8cGF0aCBkPSJNNzUgMzBMNTUgNzAgNzUgMTAwIDEwMCA3MFoiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3NSIgY3k9Ijc1IiByPSI4IiBmaWxsPSIjMWI1ZTIwIi8+Cjwvc3ZnPg==" alt="شعار بقاياك حياة" class="hero-logo">
+            <h1>بقاياك حياة</h1>
+            <p>كل وجبة تُهدر... هي حياة تُضيّع. حول فائض طعامك إلى أمل جديد.</p>
+            <a href="#register" class="btn">ابدأ التبرع الآن</a>
+        </div>
+    </header>
+
+    <!-- Problem -->
+    <section class="section" id="problem">
+        <div class="container">
+            <h2>المشكلة</h2>
+            <div class="card">
+                <p>في الأردن والعالم العربي، يُهدر ما يقارب <strong>34%</strong> من الطعام المنتج سنويًا، بينما يعاني الآلاف من الجوع أو نقص التغذية. هذه الفجوة بين الفائض والحرمان تُعد تحديًا اجتماعيًا، اقتصاديًا، وبيئيًا.</p>
+                <p>المطاعم، الفنادق، ومناسبات الأفراد تتخلّص يوميًا من طعام <strong>صالح للاستهلاك</strong>، بينما توجد أُسر متعففة، طلاب جامعات، وعمال يوميون لا يستطيعون توفير وجبة آمنة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model Sections -->
+    <section class="section" id="partners">
+        <div class="container">
+            <h2>الشركاء الرئيسيون</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>المطاعم والفنادق والمخابز</h3>
+                    <p>المؤسسات التي تنتج فائضًا يوميًا من الطعام الجاهز.</p>
+                </div>
+                <div class="card">
+                    <h3>العائلات والأفراد</h3>
+                    <p>بعد المناسبات، الولائم، أو حتى الوجبات المنزلية الزائدة.</p>
+                </div>
+                <div class="card">
+                    <h3>الجمعيات الخيرية</h3>
+                    <p>الجهات المنظمة لتوزيع التبرعات على المستفيدين.</p>
+                </div>
+                <div class="card">
+                    <h3>المتطوعون</h3>
+                    <p>الشبكة الميدانية لاستلام ونقل الطعام بسرعة وسلامة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="activities">
+        <div class="container">
+            <h2>الأنشطة الأساسية</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>الربط الرقمي</h3>
+                    <p>تطبيق ذكي يربط بين المتبرعين والمستفيدين عبر خريطة تفاعلية.</p>
+                </div>
+                <div class="card">
+                    <h3>ضمان الجودة</h3>
+                    <p>تقييم الطعام ومدة الصلاحية عبر نظام ذكي عند التسجيل.</p>
+                </div>
+                <div class="card">
+                    <h3>التحفيز</h3>
+                    <p>نظام نقاط ومكافآت (خصومات، شهادات شكر) لتشجيع المشاركة.</p>
+                </div>
+                <div class="card">
+                    <h3>الشراكات</h3>
+                    <p>تعاون مع البلديات، وزارة الصحة، ومؤسسات المسؤولية المجتمعية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="customers">
+        <div class="container">
+            <h2>شرائح العملاء</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>المتبرعون</h3>
+                    <ul>
+                        <li>مطاعم وفنادق</li>
+                        <li>مخابز ومقاهي</li>
+                        <li>أفراد وعائلات (مناسبات)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>الوسيط</h3>
+                    <ul>
+                        <li>جمعيات خيرية</li>
+                        <li>فرق متطوعين</li>
+                        <li>مؤسسات إنسانية</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>المستفيدون</h3>
+                    <ul>
+                        <li>أُسر متعففة</li>
+                        <li>طلاب جامعات</li>
+                        <li>عمال يوميون</li>
+                        <li>كبار السن</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="form-section" id="register">
+        <div class="container form-container">
+            <h2>انضم إلى "بقاياك حياة"</h2>
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>سجل معنا اليوم</h2>
+                    <p>اختر نوع كيانك لعرض الحقول المناسبة</p>
+                </div>
+
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="userType">أنا:</label>
+                        <select id="userType" class="form-control" required>
+                            <option value="">اختر نوع الكيان...</option>
+                            <option value="individual">مواطن / فرد</option>
+                            <option value="restaurant">مطعم / فندق / مخبز</option>
+                            <option value="charity">جمعية خيرية / مؤسسة</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل</label>
+                        <input type="text" id="fullName" class="form-control" required placeholder="مثال: أحمد محمد">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-control" required placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="07XXXXXXXX">
+                    </div>
+
+                    <!-- Conditional Fields -->
+                    <div id="individualFields" class="conditional-fields">
+                        <h3>بيانات الفرد</h3>
+                        <div class="form-group">
+                            <label for="address">عنوان السكن</label>
+                            <input type="text" id="address" class="form-control" placeholder="شارع، منطقة، مدينة">
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDetails">تفاصيل المناسبة (إن وجدت)</label>
+                            <textarea id="eventDetails" class="form-control" placeholder="عدد الضيوف، نوع الطعام، التاريخ"></textarea>
+                        </div>
+                    </div>
+
+                    <div id="restaurantFields" class="conditional-fields">
+                        <h3>بيانات المنشأة</h3>
+                        <div class="form-group">
+                            <label for="businessName">اسم المنشأة</label>
+                            <input type="text" id="businessName" class="form-control" required placeholder="مثال: مطعم النخلة">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">الموقع (العنوان)</label>
+                            <input type="text" id="location" class="form-control" required placeholder="شارع، منطقة، مدينة">
+                        </div>
+                        <div class="form-group">
+                            <label for="avgFoodWaste">متوسط كمية الفائض اليومي (كجم)</label>
+                            <input type="number" id="avgFoodWaste" class="form-control" min="0" step="0.5" placeholder="مثال: 5.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="foodType">أنواع الطعام المتاحة</label>
+                            <select id="foodType" class="form-control" multiple size="3">
+                                <option value="meals">وجبات جاهزة</option>
+                                <option value="bread">خبز</option>
+                                <option value="desserts">حلويات</option>
+                                <option value="drinks">مشروبات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="operationHours">ساعات العمل</label>
+                            <input type="text" id="operationHours" class="form-control" placeholder="مثال: 8 صباحًا - 10 مساءً">
+                        </div>
+                        <div class="form-group">
+                            <label for="foodImage">صورة للطعام (اختياري)</label>
+                            <div class="image-upload">
+                                <div class="upload-icon">📷</div>
+                                <div class="upload-text">اسحب وأفلت الصورة هنا، أو انقر لاختيارها</div>
+                                <input type="file" id="foodImage" accept="image/*" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodDate">تاريخ إعداد الطعام</label>
+                            <input type="date" id="foodDate" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div id="charityFields" class="conditional-fields">
+                        <h3>بيانات المؤسسة الخيرية</h3>
+                        <div class="form-group">
+                            <label for="orgName">اسم الجمعية / المؤسسة</label>
+                            <input type="text" id="orgName" class="form-control" required placeholder="مثال: جمعية بشرى الخيرية">
+                        </div>
+                        <div class="form-group">
+                            <label for="orgAddress">عنوان المؤسسة</label>
+                            <input type="text" id="orgAddress" class="form-control" required placeholder="شارع، منطقة، مدينة">
+                        </div>
+                        <div class="form-group">
+                            <label for="areaServed">المناطق التي تخدمها</label>
+                            <textarea id="areaServed" class="form-control" placeholder="مثال: عمان، الزرقاء، البلقاء"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="volunteers">عدد المتطوعين المسجلين</label>
+                            <input type="number" id="volunteers" class="form-control" min="0" placeholder="مثال: 15">
+                        </div>
+                        <div class="form-group">
+                            <label for="certifications">الشهادات أو التراخيص</label>
+                            <textarea id="certifications" class="form-control" placeholder="مثال: رخصة من وزارة الشؤون الاجتماعية"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">رسالة / ملاحظات</label>
+                        <textarea id="message" class="form-control" placeholder="كيف يمكننا التعاون معك؟ ما هي التحديات التي تواجهك؟"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">إرسال طلب الانضمام</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>بقاياك حياة © 2025 — مشروع ريادي اجتماعي من الأردن</p>
+            <p>يدعم رؤية الأردن 2030 للتنمية المستدامة</p>
+            <p>تم تطويره من قبل فريق متعدد التخصصات: برمجيات، سلامة غذائية، علاقات مجتمعية</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Dynamic Form Logic
+        const userTypeSelect = document.getElementById('userType');
+        const individualFields = document.getElementById('individualFields');
+        const restaurantFields = document.getElementById('restaurantFields');
+        const charityFields = document.getElementById('charityFields');
+
+        userTypeSelect.addEventListener('change', function () {
+            individualFields.classList.remove('active');
+            restaurantFields.classList.remove('active');
+            charityFields.classList.remove('active');
+
+            if (this.value === 'individual') {
+                individualFields.classList.add('active');
+            } else if (this.value === 'restaurant') {
+                restaurantFields.classList.add('active');
+            } else if (this.value === 'charity') {
+                charityFields.classList.add('active');
+            }
+        });
+
+        // Food Type Change to Show Date Field
+        const foodTypeSelect = document.getElementById('foodType');
+        const dateField = document.getElementById('foodDate');
+
+        if (foodTypeSelect) {
+            foodTypeSelect.addEventListener('change', function () {
+                if (this.value !== '') {
+                    dateField.parentElement.style.display = 'block';
+                } else {
+                    dateField.parentElement.style.display = 'none';
+                }
+            });
+        }
+
+        // Image Upload Preview
+        const imageInput = document.getElementById('foodImage');
+        const imageUpload = document.querySelector('.image-upload');
+
+        if (imageInput && imageUpload) {
+            imageInput.addEventListener('change', function (e) {
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+
+                    reader.onload = function (event) {
+                        imageUpload.innerHTML = `<img src="${event.target.result}" style="max-width: 100%; max-height: 120px; border-radius: 8px;" />`;
+                    };
+
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Form Submission Handler
+        const form = document.getElementById('registrationForm');
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const fullName = document.getElementById('fullName').value;
+                const userType = userTypeSelect.value;
+
+                let userTypeAr = '';
+                if (userType === 'individual') userTypeAr = 'مواطن';
+                else if (userType === 'restaurant') userTypeAr = 'مطعم';
+                else if (userType === 'charity') userTypeAr = 'جمعية خيرية';
+
+                alert(`أهلاً بك، ${fullName}! 🌱\nتم استلام طلب انضمامك كـ "${userTypeAr}".\nسنتواصل معك خلال 24 ساعة لتأكيد التفاصيل.`);
+
+                form.reset();
+                individualFields.classList.remove('active');
+                restaurantFields.classList.remove('active');
+                charityFields.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>
